@@ -110,13 +110,27 @@ a:hover, a:focus-visible {
 
 dl { padding-top: .5rem; }
 dd {
-  display: flex;
-  justify-content: space-between;
-  gap: .25rem 1rem;
   margin-top: .25rem;
   color: #395954;
 }
 
+dd, .role {
+  display: flex;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+}
+
+dd:has(.role) { flex-direction: column; }
+dd ul {
+  list-style: disc;
+  padding-left: 1.1rem;
+  max-width: 56ch;
+  font-size: .95rem;
+  text-wrap: pretty;
+}
+
+dd li::marker { color: #64847a; }
+dd:has(.role) + dd { margin-top: .85rem; }
 dd + dt { margin-top: 1.65rem; }
 span {
   font-variant-numeric: tabular-nums;
@@ -125,7 +139,7 @@ span {
 }
 
 @media (max-width: 65rem) {
-  dd { flex-direction: column; }
+  dd, .role { flex-direction: column; }
   dd + dd { margin-top: .75rem; }
 }
 
@@ -133,7 +147,7 @@ span {
   .folio { grid-template-columns: 1fr; }
   .intro { padding-top: 16svh; }
   h1 { font-size: 14vw; }
-  p { max-width: 33ch; }
+  p { max-width: 36ch; }
   h2 { margin-bottom: 1rem; }
 }
 
