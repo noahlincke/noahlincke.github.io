@@ -278,7 +278,7 @@
   new ResizeObserver(resize).observe(scene);
   reduced.addEventListener("change", resize);
   window.addEventListener("scroll", () => {
-    if (!frame && progress !== target() && !reduced.matches) {
+    if (travel && !frame && progress !== target() && !reduced.matches) {
       lastTime = performance.now();
       frame = requestAnimationFrame(animate);
     }
